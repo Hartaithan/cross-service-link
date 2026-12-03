@@ -6,6 +6,7 @@ A self-contained embeddable widget for cross-promoting trophy-related services. 
 
 - Uses a **two-file loading strategy**: stable `loader.js` + content-hashed `widget.[hash].js`
 - **Shadow DOM** keeps widget styles isolated from the host page
+- **Top layer**: rendered via `popover="manual"` + `showPopover()`, above any host page overlay regardless of `z-index`
 - **Persistence**: stores `csl-never-show` in `localStorage` — if set, widget never mounts again
 - **Auto-filtering**: hides the current site's own service from the carousel
 

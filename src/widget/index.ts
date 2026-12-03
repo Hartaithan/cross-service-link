@@ -43,6 +43,7 @@ export class CrossServiceLink {
     const target = resolveElement(this.options.target);
     this.host = document.createElement("div");
     this.host.id = "csl-host";
+    this.host.popover = "manual";
     this.theme = this.options?.theme || "dark";
     if (this.theme !== "inherit") this.host.dataset.theme = this.theme;
     target.appendChild(this.host);
@@ -53,6 +54,8 @@ export class CrossServiceLink {
       scrollLock: this.options.scrollLock,
     });
     this.render();
+    // render in the top layer above any host page stacking context
+    if ("showPopover" in this.host) this.host.showPopover();
     this.attachEvents();
     this.mounted = true;
     onMounted?.();

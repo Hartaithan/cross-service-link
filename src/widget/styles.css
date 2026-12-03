@@ -89,8 +89,14 @@
   position: fixed;
   top: var(--host-spacing-y);
   right: calc(var(--host-spacing-x) + var(--removed-body-scroll-bar-size, 0px));
-  z-index: 50;
+  bottom: auto;
+  left: auto;
+  z-index: 100000;
+  pointer-events: auto;
+  margin: 0;
+  padding: 0;
   width: var(--csl-container-xs);
+  height: auto;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
