@@ -34,6 +34,7 @@
   color: var(--card-foreground);
   overflow: hidden;
   animation: scale-in 300ms ease-out;
+  container: csl-modal / inline-size;
   --slide-height: calc(var(--csl-spacing) * 48);
   --slide-spacing: calc(var(--csl-spacing) * 4);
   --slide-size: 100%;
@@ -264,6 +265,17 @@
   flex-shrink: 0;
 }
 
+@container csl-modal (width < 44rem) {
+  .csl-modal-tabs {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .csl-modal-tab:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 .csl-modal-tab {
   min-width: 0;
   text-align: center;
@@ -358,7 +370,7 @@
   }
 
   .csl-modal {
-    border-radius: calc(var(--csl-radius) * 2) calc(var(--csl-radius) * 2) 0 0;
+    border-radius: calc(var(--csl-radius) * 1) calc(var(--csl-radius) * 1) 0 0;
     border-left: none;
     border-right: none;
     border-bottom: none;
@@ -370,16 +382,10 @@
   }
 
   .csl-modal-tabs {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding-bottom: max(
       calc(var(--csl-spacing) * 3),
       env(safe-area-inset-bottom)
     );
-  }
-
-  .csl-modal-tab:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
   }
 
   .csl-carousel-slide-content {
