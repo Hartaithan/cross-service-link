@@ -3,7 +3,12 @@ import EmblaCarousel from "embla-carousel";
 import { items } from "../constants/items";
 import { animateExit } from "../utils/animation";
 import { setupCarouselControls } from "../utils/carousel";
-import { createTemplate, EventManager, renderTemplate } from "../utils/dom";
+import {
+  closest,
+  createTemplate,
+  EventManager,
+  renderTemplate,
+} from "../utils/dom";
 import { getImageURL } from "../utils/image";
 import { ScrollLock } from "../utils/scroll-lock";
 import slide from "./slide.html?raw";
@@ -17,13 +22,13 @@ export class Modal {
   private mounted = false;
   private embla: EmblaCarouselType | null = null;
   private filteredItems: typeof items = [];
-  private events: CrossServiceLink.Events;
+  private onEvent?: (event: CrossServiceLink.Event) => void;
   private eventManager = new EventManager();
   private scrollLock: ScrollLock | null = null;
 
   constructor(options: CrossServiceLink.ModalOptions) {
     this.root = options.root;
-    this.events = options.events ?? {};
+    this.onEvent = options.onEvent;
     if (options.scrollLock !== false) this.scrollLock = new ScrollLock();
     console.info("[cross-service-link]: modal initialized");
   }
@@ -127,9 +132,7 @@ export class Modal {
 
     const tabs = this.container.querySelector<HTMLElement>("#csl-modal-tabs");
     this.eventManager.add(tabs, "click", (e) => {
-      const tab = (e.target as HTMLElement).closest<HTMLElement>(
-        ".csl-modal-tab",
-      );
+      const tab = closest(e, ".csl-modal-tab");
       if (tab) {
         const index = parseInt(tab.dataset.tabIndex || "0", 10);
         this.embla?.scrollTo(index);
@@ -159,13 +162,16 @@ export class Modal {
   };
 
   private handleLinkClick = (event: Event) => {
-    if (!event?.target) return;
-    const target = (event.target as HTMLElement).closest<HTMLAnchorElement>(
-      ".csl-carousel-slide-link",
-    );
-    if (target && this.events?.onLinkClick) {
-      this.events.onLinkClick(target.href);
-    }
+    const target = closest(event, ".csl-carousel-slide-link");
+    if (!target) return;
+    const id = closest(target, ".csl-carousel-slide")?.dataset.slideId;
+    const item = this.filteredItems.find((i) => i.id === id);
+    if (!item) return;
+    this.onEvent?.({
+      type: "widget_link_click",
+      item: item.id,
+      link: item.link,
+    });
   };
 
   private attachEvents() {

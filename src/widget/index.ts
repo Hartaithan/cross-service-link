@@ -51,7 +51,7 @@ export class CrossServiceLink {
     this.root = this.host.attachShadow({ mode: "open" });
     this.modal = new Modal({
       root: this.root,
-      events: this.options.events,
+      onEvent: this.emit,
       scrollLock: this.options.scrollLock,
     });
     this.render();
@@ -59,6 +59,7 @@ export class CrossServiceLink {
     if ("showPopover" in this.host) this.host.showPopover();
     this.attachEvents();
     this.mounted = true;
+    this.emit({ type: "widget_show" });
     onMounted?.();
     console.info("[cross-service-link]: widget mounted");
   }
@@ -112,6 +113,14 @@ export class CrossServiceLink {
     console.info("[cross-service-link]: widget render");
   }
 
+  private emit = (event: CrossServiceLink.Event) => {
+    try {
+      this.options.onEvent?.(event);
+    } catch (error) {
+      console.error("[cross-service-link]: onEvent failed", error);
+    }
+  };
+
   private handleItemClick = (e: Event) => {
     const target = e.currentTarget as HTMLElement;
     const index = parseInt(target.dataset.index || "0", 10);
@@ -119,17 +128,17 @@ export class CrossServiceLink {
   };
 
   private handleViewClick = () => {
-    this.options.events?.onLearnMoreClick?.();
+    this.emit({ type: "widget_learn_more_click" });
     this.modal.open();
   };
 
   private handleCloseClick = () => {
-    this.options.events?.onCloseClick?.();
+    this.emit({ type: "widget_close_click" });
     this.unmount();
   };
 
   private handleNeverShowClick = () => {
-    this.options.events?.onNeverShowClick?.();
+    this.emit({ type: "widget_never_show_click" });
     storage.setNeverShow(true);
     this.unmount();
     console.info("[cross-service-link]: never show enabled");

@@ -22,6 +22,14 @@ export const renderTemplate = (
   );
 };
 
+export const closest = <T extends Element = HTMLElement>(
+  source: Event | EventTarget | null,
+  selector: string,
+): T | null => {
+  const target = source instanceof Event ? source.target : source;
+  return target instanceof Element ? target.closest<T>(selector) : null;
+};
+
 interface Listener {
   element: HTMLElement | ShadowRoot;
   event: string;

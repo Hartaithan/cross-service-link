@@ -67,16 +67,9 @@ renderSegments(siteGroup, SITE_THEMES, siteTheme, (value) => {
   applySiteTheme(value);
 });
 
-const events = {
-  onLinkClick: (link: unknown) => console.log("link clicked", link),
-  onLearnMoreClick: () => console.log("learn more click"),
-  onNeverShowClick: () => console.log("never show click"),
-  onCloseClick: () => console.log("close click"),
-};
-
 const widget = new window.CrossServiceLink({
   target: "#app",
-  events,
+  onEvent: (event) => console.log("widget event", event),
   theme: widgetTheme,
 });
 

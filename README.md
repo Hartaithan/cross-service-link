@@ -18,20 +18,25 @@ A self-contained embeddable widget for cross-promoting trophy-related services. 
   document.addEventListener(
     "cross-service-link:ready",
     () => {
-      const onLinkClick = (link) => console.log("link clicked", link);
-      const onLearnMoreClick = () => console.log("learn more click");
-      const onNeverShowClick = () => console.log("never show click");
-      const onCloseClick = () => console.log("close click");
-      const events = {
-        onLinkClick,
-        onLearnMoreClick,
-        onNeverShowClick,
-        onCloseClick,
-      };
-      const widget = new window.CrossServiceLink({ target: "#app", events });
+      const widget = new window.CrossServiceLink({
+        target: "#app",
+        onEvent: ({ type, ...props }) => posthog.capture(type, props),
+      });
       widget.mount();
     },
     { once: true },
   );
 </script>
 ```
+
+## Events
+
+`onEvent(event)` is called synchronously with an object `{ type, ...fields }`. If the callback throws, the error is logged to the console and the widget keeps working.
+
+| type                      | fields                         | when                                                                                                            |
+| ------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `widget_show`             | -                              | widget card appeared                                                                                            |
+| `widget_learn_more_click` | -                              | button that opens the modal was clicked                                                                         |
+| `widget_link_click`       | `item: string`, `link: string` | link to a site inside the modal was clicked (`item` is the item id, `link` is the item link without UTM params) |
+| `widget_close_click`      | -                              | widget close button was clicked                                                                                 |
+| `widget_never_show_click` | -                              | "Don't show again" was clicked                                                                                  |

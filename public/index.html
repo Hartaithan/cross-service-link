@@ -22,19 +22,9 @@
       document.addEventListener(
         "cross-service-link:ready",
         () => {
-          const onLinkClick = (link) => console.log("link clicked", link);
-          const onLearnMoreClick = () => console.log("learn more click");
-          const onNeverShowClick = () => console.log("never show click");
-          const onCloseClick = () => console.log("close click");
-          const events = {
-            onLinkClick,
-            onLearnMoreClick,
-            onNeverShowClick,
-            onCloseClick,
-          };
           const widget = new window.CrossServiceLink({
             target: "#app",
-            events,
+            onEvent: (event) => console.log("widget event", event),
           });
           widget.mount();
         },
@@ -217,12 +207,10 @@
   document.addEventListener(
     "cross-service-link:ready",
     () =&gt; {
-      const onLinkClick = (link) =&gt; console.log("link clicked", link);
-      const onLearnMoreClick = () =&gt; console.log("learn more click");
-      const onNeverShowClick = () =&gt; console.log("never show click");
-      const onCloseClick = () =&gt; console.log("close click");
-      const events = { onLinkClick, onLearnMoreClick, onNeverShowClick, onCloseClick };
-      const widget = new window.CrossServiceLink({ target: "#app", events });
+      const widget = new window.CrossServiceLink({
+        target: "#app",
+        onEvent: (event) =&gt; console.log("widget event", event),
+      });
       widget.mount();
     },
     { once: true },

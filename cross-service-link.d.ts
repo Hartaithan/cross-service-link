@@ -16,24 +16,25 @@ declare global {
       duration: number; // days
     }
 
-    interface Events {
-      onLinkClick?: (link: string) => void;
-      onLearnMoreClick?: () => void;
-      onNeverShowClick?: () => void;
-      onCloseClick?: () => void;
-    }
+    type Event =
+      | { type: "widget_show" }
+      | { type: "widget_learn_more_click" }
+      | { type: "widget_link_click"; item: string; link: string }
+      | { type: "widget_close_click" }
+      | { type: "widget_never_show_click" };
+
+    type EventType = Event["type"];
 
     type Theme = "dark" | "light" | "inherit";
 
     interface ModalOptions {
       root: ShadowRoot;
-      events?: Events;
+      onEvent?: (event: Event) => void;
       scrollLock?: boolean;
     }
 
-    interface Options extends Pick<ModalOptions, "scrollLock"> {
+    interface Options extends Pick<ModalOptions, "scrollLock" | "onEvent"> {
       target: string | HTMLElement;
-      events?: Events;
       theme?: Theme;
     }
 
