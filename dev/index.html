@@ -24,21 +24,13 @@
   </head>
   <body id="app">
     <main class="sandbox">
-      <header class="intro">
-        <h1>Host site</h1>
-        <p class="muted">The widget inherits tokens from this page.</p>
-      </header>
-      <div class="controls">
-        <fieldset class="control">
-          <legend>Site theme</legend>
+      <div class="card">
+        <div class="rows">
+          <span class="row-label">Site theme</span>
           <div id="site-theme" class="segmented"></div>
-        </fieldset>
-        <fieldset class="control">
-          <legend>Widget theme</legend>
+          <span class="row-label">Widget theme</span>
           <div id="widget-theme" class="segmented"></div>
-        </fieldset>
-        <fieldset class="control">
-          <legend>Teaser</legend>
+          <span class="row-label">Teaser</span>
           <div class="segmented">
             <button id="show-teaser" type="button">Show teaser</button>
             <button id="next-teaser" type="button">Next teaser</button>
@@ -46,7 +38,7 @@
               Clear teaser storage
             </button>
           </div>
-        </fieldset>
+        </div>
       </div>
     </main>
   </body>
