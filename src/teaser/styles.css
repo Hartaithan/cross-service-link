@@ -1,5 +1,8 @@
-:host {
-  --csl-host-bottom: var(--csl-teaser-offset-bottom, var(--host-spacing-y));
+@media (width > 640px) {
+  :host {
+    --_top: auto;
+    --_bottom: calc(var(--csl-spacing) * 6);
+  }
 }
 
 .csl-teaser-heading {

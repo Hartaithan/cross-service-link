@@ -6,8 +6,6 @@
 
 :host {
   text-align: start;
-  --host-spacing-x: calc(var(--csl-spacing) * 6);
-  --host-spacing-y: calc(var(--csl-spacing) * 6);
   --close-size: 1rem;
   --icon-size: 1rem;
 }
@@ -88,20 +86,29 @@
 
 :host {
   position: fixed;
-  top: var(--csl-host-top, auto);
-  right: calc(var(--host-spacing-x) + var(--removed-body-scroll-bar-size, 0px));
-  bottom: var(--csl-host-bottom, auto);
-  left: auto;
+  --_top: calc(var(--csl-spacing) * 6);
+  --_right: calc(var(--csl-spacing) * 6);
+  --_bottom: auto;
+  --_left: auto;
+  --_width: var(--csl-container-xs);
+  --_max-height: calc(100dvh - var(--csl-spacing) * 12);
+  top: var(--csl-top, var(--_top));
+  /* right becomes auto when --csl-right or --_right is auto */
+  right: calc(
+    var(--csl-right, var(--_right)) + var(--removed-body-scroll-bar-size, 0px)
+  );
+  bottom: var(--csl-bottom, var(--_bottom));
+  left: var(--csl-left, var(--_left));
   z-index: 100000;
   pointer-events: auto;
   margin: 0;
   padding: 0;
-  width: var(--csl-container-xs);
+  width: var(--csl-width, var(--_width));
   height: auto;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  max-height: calc(100dvh - var(--host-spacing-y) * 2);
+  max-height: var(--csl-max-height, var(--_max-height));
   border: 1px solid var(--border) !important;
   border-radius: var(--csl-radius);
   background-color: var(--card);
@@ -252,12 +259,12 @@ svg {
 
 @media (max-width: 640px) {
   :host {
-    top: auto;
-    bottom: max(calc(var(--csl-spacing) * 2), env(safe-area-inset-bottom));
-    left: max(calc(var(--csl-spacing) * 2), env(safe-area-inset-left));
-    right: max(calc(var(--csl-spacing) * 2), env(safe-area-inset-right));
-    width: auto;
-    max-height: calc(100dvh - var(--csl-spacing) * 4);
+    --_top: auto;
+    --_right: max(calc(var(--csl-spacing) * 2), env(safe-area-inset-right));
+    --_bottom: max(calc(var(--csl-spacing) * 2), env(safe-area-inset-bottom));
+    --_left: max(calc(var(--csl-spacing) * 2), env(safe-area-inset-left));
+    --_width: auto;
+    --_max-height: calc(100dvh - var(--csl-spacing) * 4);
   }
 }
 

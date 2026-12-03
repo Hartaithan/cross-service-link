@@ -60,7 +60,7 @@ export class Widget {
     if (this.settle()) return;
     const target = resolveElement(this.options.target);
     this.host = document.createElement("div");
-    this.host.id = "csl-host";
+    this.host.id = "csl-widget-host";
     this.host.popover = "manual";
     applyTheme(this.host, this.theme);
     target.appendChild(this.host);

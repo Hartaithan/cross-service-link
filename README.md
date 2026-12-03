@@ -118,12 +118,39 @@ The close button hides the teaser until the next day.
 
 ### Position
 
-Override the bottom offset on desktop with a CSS variable on the host page:
+The host page controls the position of the widget and the teaser with CSS variables. Values are used as-is (include `env(safe-area-inset-*)` yourself if needed) and `auto` is a valid value. Variables can be set inside any media query.
+
+| Variable           | Desktop default                | Mobile (<= 640px) default                  |
+| ------------------ | ------------------------------ | ------------------------------------------ |
+| `--csl-top`        | widget `1.5rem`, teaser `auto` | `auto`                                     |
+| `--csl-right`      | `1.5rem`                       | `max(0.5rem, env(safe-area-inset-right))`  |
+| `--csl-bottom`     | widget `auto`, teaser `1.5rem` | `max(0.5rem, env(safe-area-inset-bottom))` |
+| `--csl-left`       | `auto`                         | `max(0.5rem, env(safe-area-inset-left))`   |
+| `--csl-width`      | `20rem`                        | `auto`                                     |
+| `--csl-max-height` | `calc(100dvh - 3rem)`          | `calc(100dvh - 1rem)`                      |
+
+Scope the variables with selectors on the host elements:
+
+- `:root` - both the widget and the teaser
+- `#csl-widget-host` - the widget only
+- `#csl-teaser-host` - the teaser only
+
+When moving a card to the opposite edge, set the other edge to `auto`, otherwise the card stretches between both.
 
 ```css
-:root {
-  --csl-teaser-offset-bottom: 5rem;
+/* widget and teaser at the top on mobile, above a bottom nav */
+@media (max-width: 640px) {
+  :root {
+    --csl-top: 4rem;
+    --csl-bottom: auto;
+  }
 }
 ```
 
-It defaults to the widget spacing (`--host-spacing-y`).
+Move only the teaser up:
+
+```css
+#csl-teaser-host {
+  --csl-bottom: 5rem;
+}
+```
