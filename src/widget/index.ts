@@ -8,6 +8,7 @@ import {
   renderTemplate,
   resolveElement,
 } from "../utils/dom";
+import { isSpotlightActive } from "../utils/spotlight";
 import { storage } from "../utils/storage";
 import item from "./item.html?raw";
 import css from "./styles.css?inline";
@@ -91,6 +92,7 @@ export class CrossServiceLink {
           index,
           short_title: i.short_title,
           description: i.description,
+          new: isSpotlightActive(i.spotlight) ? " csl-widget-item--new" : "",
         }),
       )
       .join("");

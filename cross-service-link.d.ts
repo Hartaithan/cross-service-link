@@ -8,6 +8,12 @@ declare global {
       link: string;
       image_url: string;
       image_background: string;
+      spotlight: Spotlight | null;
+    }
+
+    interface Spotlight {
+      added_at: string;
+      duration: number; // days
     }
 
     interface Events {

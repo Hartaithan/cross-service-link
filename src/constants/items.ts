@@ -8,6 +8,7 @@ export const items: CrossServiceLink.Item[] = [
     link: "https://afterplat.vercel.app",
     image_url: "/items/afterplat.webp",
     image_background: "#09090b",
+    spotlight: { added_at: "2026-12-01", duration: 90 },
   },
   {
     id: "profile-percentage",
@@ -18,6 +19,7 @@ export const items: CrossServiceLink.Item[] = [
     link: "https://profile-percentage.vercel.app",
     image_url: "/items/profile-percentage.webp",
     image_background: "#02040b",
+    spotlight: null,
   },
   {
     id: "a-z-platinum",
@@ -28,6 +30,7 @@ export const items: CrossServiceLink.Item[] = [
     link: "https://a-z-platinum.vercel.app",
     image_url: "/items/a-z-platinum.webp",
     image_background: "#FFFFFF",
+    spotlight: null,
   },
   {
     id: "platinum-calendar",
@@ -38,5 +41,6 @@ export const items: CrossServiceLink.Item[] = [
     link: "https://platinum-calendar.vercel.app",
     image_url: "/items/platinum-calendar.webp",
     image_background: "#FFFFFF",
+    spotlight: null,
   },
 ];
