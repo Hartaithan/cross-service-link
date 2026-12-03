@@ -1,3 +1,7 @@
+:host {
+  --csl-host-top: var(--host-spacing-y);
+}
+
 .csl-widget-items {
   padding-inline: calc(var(--csl-spacing) * 2);
   display: flex;

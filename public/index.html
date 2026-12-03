@@ -17,19 +17,12 @@
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet"
     />
-    <script src="loader.js" defer></script>
+    <script src="loader.js"></script>
     <script>
-      document.addEventListener(
-        "cross-service-link:ready",
-        () => {
-          const widget = new window.CrossServiceLink({
-            target: "#app",
-            onEvent: (event) => console.log("widget event", event),
-          });
-          widget.mount();
-        },
-        { once: true },
-      );
+      window.CrossServiceLink.init({
+        target: "#app",
+        onEvent: (event) => console.log("widget event", event),
+      });
       // copy button functionality
       document.addEventListener("DOMContentLoaded", () => {
         const copyButton = document.getElementById("copy-button");
@@ -202,19 +195,12 @@
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </button>
-          <pre><code>&lt;script src="loader.js" defer&gt;&lt;/script&gt;
+          <pre><code>&lt;script src="loader.js"&gt;&lt;/script&gt;
 &lt;script&gt;
-  document.addEventListener(
-    "cross-service-link:ready",
-    () =&gt; {
-      const widget = new window.CrossServiceLink({
-        target: "#app",
-        onEvent: (event) =&gt; console.log("widget event", event),
-      });
-      widget.mount();
-    },
-    { once: true },
-  );
+  CrossServiceLink.init({
+    target: "#app",
+    onEvent: (event) =&gt; console.log("widget event", event),
+  });
 &lt;/script&gt;</code></pre>
         </div>
       </section>

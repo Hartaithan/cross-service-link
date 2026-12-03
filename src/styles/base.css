@@ -5,6 +5,7 @@
 }
 
 :host {
+  text-align: start;
   --host-spacing-x: calc(var(--csl-spacing) * 6);
   --host-spacing-y: calc(var(--csl-spacing) * 6);
   --close-size: 1rem;
@@ -87,9 +88,9 @@
 
 :host {
   position: fixed;
-  top: var(--host-spacing-y);
+  top: var(--csl-host-top, auto);
   right: calc(var(--host-spacing-x) + var(--removed-body-scroll-bar-size, 0px));
-  bottom: auto;
+  bottom: var(--csl-host-bottom, auto);
   left: auto;
   z-index: 100000;
   pointer-events: auto;
@@ -124,7 +125,8 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
-button:focus-visible {
+button:focus-visible,
+a:focus-visible {
   outline: 2px solid var(--ring, currentColor);
   outline-offset: 2px;
 }
@@ -199,6 +201,10 @@ svg {
 }
 
 .csl-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--csl-spacing) * 2);
   width: 100%;
   padding: calc(var(--csl-spacing) * 2) calc(var(--csl-spacing) * 3);
   border-radius: calc(var(--csl-radius) - 0.0625rem);
@@ -208,6 +214,7 @@ svg {
   font-size: var(--csl-text-sm);
   line-height: var(--tw-leading, var(--csl-text-sm--line-height));
   font-weight: 600;
+  text-decoration: none;
   transition: background-color 150ms ease;
 }
 

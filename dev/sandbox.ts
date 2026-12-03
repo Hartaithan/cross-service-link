@@ -67,20 +67,62 @@ renderSegments(siteGroup, SITE_THEMES, siteTheme, (value) => {
   applySiteTheme(value);
 });
 
-const widget = new window.CrossServiceLink({
+const widget = window.CrossServiceLink;
+if (!widget) throw new Error("CrossServiceLink is not loaded");
+
+renderSegments(widgetGroup, WIDGET_THEMES, widgetTheme, (value) => {
+  widgetTheme = value;
+  localStorage.setItem(WIDGET_KEY, value);
+  widget.setTheme(value);
+});
+
+widget.init({
   target: "#app",
   onEvent: (event) => console.log("widget event", event),
   theme: widgetTheme,
 });
 
-let mounted = false;
-renderSegments(widgetGroup, WIDGET_THEMES, widgetTheme, (value) => {
-  widgetTheme = value;
-  localStorage.setItem(WIDGET_KEY, value);
-  if (mounted) widget.setTheme(value);
+const mock = {
+  profile: {
+    name: "TrophyHunter",
+    level: 412,
+    counts: {
+      platinum: 87,
+      gold: 1200,
+      silver: 2600,
+      bronze: 9000,
+      total: 12887,
+    },
+  },
+  extra: {
+    letters: { done: 23, total: 26 },
+    activeMonths: 9,
+    bestDay: 4,
+    completion: 62.4,
+  },
+};
+
+getElement("show-teaser", HTMLButtonElement).addEventListener("click", () => {
+  widget.showTeaser(mock);
 });
 
-widget.mount(() => {
-  mounted = true;
-  widget.setTheme(widgetTheme);
+const clearTeaserStorage = (keep: string[] = []) => {
+  Object.keys(localStorage)
+    .filter((key) => key.startsWith("csl-teaser-") && !keep.includes(key))
+    .forEach((key) => localStorage.removeItem(key));
+};
+
+getElement("clear-teaser", HTMLButtonElement).addEventListener("click", () => {
+  clearTeaserStorage();
+});
+
+const profileNames = ["TrophyHunter", "PlatChaser", "GoldDigger"];
+let nextTeaserCount = 0;
+
+// lifts the daily and dismiss limits and switches the profile name so every click picks a new variant
+getElement("next-teaser", HTMLButtonElement).addEventListener("click", () => {
+  clearTeaserStorage(["csl-teaser-last"]);
+  nextTeaserCount += 1;
+  const name = profileNames[nextTeaserCount % profileNames.length];
+  widget.showTeaser({ ...mock, profile: { ...mock.profile, name } });
 });

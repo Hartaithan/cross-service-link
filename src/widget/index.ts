@@ -1,6 +1,8 @@
 import { items } from "../constants/items";
 import { Modal } from "../modal";
 import base from "../styles/base.css?inline";
+import { Teaser } from "../teaser";
+import { getTeaserItems } from "../teasers";
 import { animateExit } from "../utils/animation";
 import { delay } from "../utils/async";
 import {
@@ -11,42 +13,56 @@ import {
 } from "../utils/dom";
 import { isSpotlightActive } from "../utils/spotlight";
 import { storage } from "../utils/storage";
+import { applyTheme } from "../utils/theme";
 import item from "./item.html?raw";
 import css from "./styles.css?inline";
 import html from "./template.html?raw";
 
-export class CrossServiceLink {
-  private static instance: CrossServiceLink | null = null;
-  private options!: CrossServiceLink.Options;
+export class Widget {
+  private options: CrossServiceLink.Options;
   private host!: HTMLElement;
   private root!: ShadowRoot;
   private modal!: Modal;
+  private teaser!: Teaser;
+  private teaserData: CrossServiceLink.TeaserData | null = null;
+  private settled = false;
   private mounted = false;
   private aborted = false;
   private eventManager = new EventManager();
   private theme: CrossServiceLink.Theme = "dark";
 
   constructor(options: CrossServiceLink.Options) {
-    if (CrossServiceLink.instance) return CrossServiceLink.instance;
-    CrossServiceLink.instance = this;
     this.options = options;
+    this.theme = options.theme || "dark";
+    this.teaser = new Teaser({
+      target: options.target,
+      theme: this.theme,
+      emit: this.emit,
+    });
     console.info("[cross-service-link]: widget initialized");
   }
 
-  async mount(onMounted?: () => void) {
+  async mount() {
     if (this.mounted) return;
-    if (storage.getNeverShow()) return;
+    if (storage.getNeverShow()) {
+      this.settle();
+      return;
+    }
     this.aborted = false;
     await delay(1500);
     if (this.aborted) return;
     if (this.mounted) return;
-    if (storage.getNeverShow()) return;
+    if (storage.getNeverShow()) {
+      this.settle();
+      return;
+    }
+    // when a teaser is shown here, the regular widget is not rendered this time
+    if (this.settle()) return;
     const target = resolveElement(this.options.target);
     this.host = document.createElement("div");
     this.host.id = "csl-host";
     this.host.popover = "manual";
-    this.theme = this.options?.theme || "dark";
-    if (this.theme !== "inherit") this.host.dataset.theme = this.theme;
+    applyTheme(this.host, this.theme);
     target.appendChild(this.host);
     this.root = this.host.attachShadow({ mode: "open" });
     this.modal = new Modal({
@@ -60,26 +76,54 @@ export class CrossServiceLink {
     this.attachEvents();
     this.mounted = true;
     this.emit({ type: "widget_show" });
-    onMounted?.();
     console.info("[cross-service-link]: widget mounted");
   }
 
   async unmount() {
     this.aborted = true;
-    if (!this.mounted) return;
-    if (CrossServiceLink.instance === this) CrossServiceLink.instance = null;
-    await animateExit(this.host, "csl-exit");
-    this.eventManager.removeAll();
-    this.modal.close();
-    this.host.remove();
-    this.mounted = false;
+    const wasShown = this.mounted || this.teaser.visible;
+    if (!wasShown) return;
+    const teaserHidden = this.teaser.hide();
+    if (this.mounted) await this.removeWidget();
+    await teaserHidden;
     console.info("[cross-service-link]: widget unmounted");
+  }
+
+  // stores the data; the teaser shows right away once mount has passed, otherwise right after mount
+  showTeaser(data: CrossServiceLink.TeaserData) {
+    if (getTeaserItems().length === 0) return;
+    this.teaserData = data;
+    if (!this.settled) return;
+    this.presentTeaser();
   }
 
   setTheme(theme: CrossServiceLink.Theme) {
     this.theme = theme;
-    if (theme !== "inherit") this.host.dataset.theme = theme;
-    else delete this.host.dataset.theme;
+    this.teaser.setTheme(theme);
+    if (!this.host) return;
+    applyTheme(this.host, theme);
+  }
+
+  private async removeWidget() {
+    this.mounted = false;
+    await animateExit(this.host, "csl-exit");
+    this.eventManager.removeAll();
+    this.modal.close();
+    this.host.remove();
+  }
+
+  // shows the teaser and removes the visible widget without writing its never-show key
+  private presentTeaser() {
+    if (!this.teaserData) return false;
+    const shown = this.teaser.show(this.teaserData);
+    if (shown && this.mounted) this.removeWidget();
+    return shown;
+  }
+
+  // marks mount as passed and shows the teaser stored by an earlier showTeaser call
+  private settle() {
+    this.settled = true;
+    return this.presentTeaser();
   }
 
   private getFilteredItems() {

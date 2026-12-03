@@ -1,0 +1,44 @@
+:host {
+  --csl-host-bottom: var(--csl-teaser-offset-bottom, var(--host-spacing-y));
+}
+
+.csl-teaser-heading {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--csl-spacing) * 2);
+}
+
+.csl-badge--muted {
+  padding-inline: calc(var(--csl-spacing) * 1.75);
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.csl-teaser-body {
+  padding-inline: calc(var(--csl-spacing) * 4);
+  padding-bottom: calc(var(--csl-spacing) * 3);
+  text-align: left;
+}
+
+.csl-teaser-title {
+  font-size: var(--csl-text-xl);
+  line-height: var(--tw-leading, var(--csl-text-xl--line-height));
+  font-weight: 600;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.csl-teaser-subtitle {
+  margin-top: var(--csl-spacing);
+  font-size: var(--csl-text-sm);
+  line-height: var(--tw-leading, var(--csl-text-sm--line-height));
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 480px) {
+  .csl-teaser-body {
+    padding: 0 calc(var(--csl-spacing) * 3) calc(var(--csl-spacing) * 3);
+  }
+}

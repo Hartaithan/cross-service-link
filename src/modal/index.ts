@@ -11,10 +11,17 @@ import {
 } from "../utils/dom";
 import { getImageURL } from "../utils/image";
 import { ScrollLock } from "../utils/scroll-lock";
+import { buildUtmUrl } from "../utils/utm";
 import slide from "./slide.html?raw";
 import css from "./styles.css?inline";
 import tab from "./tab.html?raw";
 import html from "./template.html?raw";
+
+interface ModalOptions {
+  root: ShadowRoot;
+  onEvent?: (event: CrossServiceLink.Event) => void;
+  scrollLock?: boolean;
+}
 
 export class Modal {
   private root: ShadowRoot;
@@ -26,7 +33,7 @@ export class Modal {
   private eventManager = new EventManager();
   private scrollLock: ScrollLock | null = null;
 
-  constructor(options: CrossServiceLink.ModalOptions) {
+  constructor(options: ModalOptions) {
     this.root = options.root;
     this.onEvent = options.onEvent;
     if (options.scrollLock !== false) this.scrollLock = new ScrollLock();
@@ -77,7 +84,7 @@ export class Modal {
           image_url: getImageURL(item.image_url),
           title: item.title,
           description: item.description,
-          link: item.link,
+          link: buildUtmUrl(item.link, { campaign: "widget" }),
         }),
       )
       .join("");
