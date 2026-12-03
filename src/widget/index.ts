@@ -1,5 +1,6 @@
 import { items } from "../constants/items";
 import { Modal } from "../modal";
+import base from "../styles/base.css?inline";
 import { animateExit } from "../utils/animation";
 import { delay } from "../utils/async";
 import {
@@ -66,7 +67,7 @@ export class CrossServiceLink {
     this.aborted = true;
     if (!this.mounted) return;
     if (CrossServiceLink.instance === this) CrossServiceLink.instance = null;
-    await animateExit(this.host, "csl-widget-exit");
+    await animateExit(this.host, "csl-exit");
     this.eventManager.removeAll();
     this.modal.close();
     this.host.remove();
@@ -103,7 +104,7 @@ export class CrossServiceLink {
 
   private render() {
     const styles = document.createElement("style");
-    styles.textContent = css;
+    styles.textContent = base + css;
     this.root.appendChild(styles);
     const template = createTemplate(html);
     this.root.appendChild(template);
