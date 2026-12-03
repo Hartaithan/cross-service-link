@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Cross Service Link development page" />
+    <title>Development</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link id="sandbox-theme" rel="stylesheet" />
+    <link rel="stylesheet" href="/dev/sandbox.css" />
+    <script type="module" src="/src/main.ts" defer></script>
+    <script type="module" src="/dev/sandbox.ts"></script>
+  </head>
+  <body id="app">
+    <main class="sandbox">
+      <header class="intro">
+        <h1>Host site</h1>
+        <p class="muted">The widget inherits tokens from this page.</p>
+      </header>
+      <div class="controls">
+        <fieldset class="control">
+          <legend>Site theme</legend>
+          <div id="site-theme" class="segmented"></div>
+        </fieldset>
+        <fieldset class="control">
+          <legend>Widget theme</legend>
+          <div id="widget-theme" class="segmented"></div>
+        </fieldset>
+      </div>
+    </main>
+  </body>
+</html>

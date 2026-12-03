@@ -148,7 +148,7 @@ svg {
   font-size: var(--csl-text-sm);
   line-height: var(--tw-leading, var(--csl-text-sm--line-height));
   font-weight: 600;
-  color: var(--accent);
+  color: var(--primary);
 }
 
 .csl-widget-close {

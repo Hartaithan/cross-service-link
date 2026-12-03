@@ -204,7 +204,7 @@
   font-size: var(--csl-text-xs);
   line-height: var(--tw-leading, var(--csl-text-xs--line-height));
   font-weight: 600;
-  color: var(--accent);
+  color: var(--primary);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: calc(var(--csl-spacing) * 4);
@@ -288,8 +288,8 @@
 }
 
 .csl-modal-tab--active {
-  border-color: var(--accent);
-  background-color: color-mix(in oklab, var(--accent) 15%, transparent);
+  border-color: var(--primary);
+  background-color: color-mix(in oklab, var(--primary) 15%, transparent);
 }
 
 .csl-modal-tab-icon {
@@ -306,7 +306,7 @@
 }
 
 .csl-modal-tab--active .csl-modal-tab-name {
-  color: var(--accent);
+  color: var(--primary);
 }
 
 @media (max-width: 640px) {

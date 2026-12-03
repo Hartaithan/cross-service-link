@@ -28,7 +28,7 @@ const dev: PluginOption = {
   configureServer(server) {
     server.middlewares.use(async (req, res, next) => {
       if (req.url !== "/") return next();
-      let html = readFileSync(resolve("dev.html"), "utf8");
+      let html = readFileSync(resolve("dev/index.html"), "utf8");
       html = await server.transformIndexHtml("/", html);
       res.setHeader("Content-Type", "text/html");
       res.end(html);

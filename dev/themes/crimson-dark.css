@@ -1,0 +1,23 @@
+:root {
+  --background: oklch(0.15 0.02 22);
+  --foreground: oklch(0.97 0.008 22);
+  --card: oklch(0.2 0.03 22);
+  --card-foreground: oklch(0.97 0.008 22);
+  --popover: oklch(0.2 0.03 22);
+  --popover-foreground: oklch(0.97 0.008 22);
+  --primary: oklch(0.55 0.22 22);
+  --primary-foreground: oklch(0.98 0.01 22);
+  --secondary: oklch(0.27 0.04 22);
+  --secondary-foreground: oklch(0.97 0.008 22);
+  --muted: oklch(0.27 0.04 22);
+  --muted-foreground: oklch(0.72 0.04 22);
+  --accent: oklch(0.3 0.06 22);
+  --accent-foreground: oklch(0.97 0.008 22);
+  --destructive: oklch(0.75 0.17 65);
+  --destructive-foreground: oklch(0.15 0.02 22);
+  --border: oklch(0.35 0.06 22 / 60%);
+  --input: oklch(0.35 0.06 22 / 80%);
+  --ring: oklch(0.6 0.2 22);
+  --radius: 0.5rem;
+  --font-sans: "Inter", sans-serif;
+}
