@@ -1,11 +1,14 @@
-const STORAGE_KEY = "csl-never-show";
-// local date of the last shown teaser
-const TEASER_SHOWN_ON_KEY = "csl-teaser-shown-on";
-// "<item id>:<variant id>" of the last shown teaser
-const TEASER_LAST_KEY = "csl-teaser-last";
+export const TEASER_KEY_PREFIX = "csl-teaser-";
+const VERSION = "v2";
 
+const STORAGE_KEY = `csl-never-show-${VERSION}`;
+// local date of the last shown teaser
+const TEASER_SHOWN_ON_KEY = `${TEASER_KEY_PREFIX}shown-on-${VERSION}`;
+// "<item id>:<variant id>" of the last shown teaser
+export const TEASER_LAST_KEY = `${TEASER_KEY_PREFIX}last-${VERSION}`;
 // per-site key so dismissing one site does not affect the others
-const getTeaserNeverShowKey = (id: string) => `csl-teaser-${id}-never-show`;
+const getTeaserNeverShowKey = (id: string) =>
+  `${TEASER_KEY_PREFIX}${id}-never-show-${VERSION}`;
 
 export const storage = {
   getNeverShow(): boolean {

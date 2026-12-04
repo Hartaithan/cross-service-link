@@ -1,3 +1,4 @@
+import { TEASER_KEY_PREFIX, TEASER_LAST_KEY } from "../src/utils/storage";
 import { getElement } from "./dom";
 
 const mock = {
@@ -22,7 +23,7 @@ const mock = {
 
 const clearTeaserStorage = (keep: string[] = []) => {
   Object.keys(localStorage)
-    .filter((key) => key.startsWith("csl-teaser-") && !keep.includes(key))
+    .filter((key) => key.startsWith(TEASER_KEY_PREFIX) && !keep.includes(key))
     .forEach((key) => localStorage.removeItem(key));
 };
 
@@ -44,7 +45,7 @@ export const initTeaserControls = (widget: CrossServiceLink.Api) => {
 
   // lifts the daily and dismiss limits and switches the profile name so every click picks a new variant
   getElement("next-teaser", HTMLButtonElement).addEventListener("click", () => {
-    clearTeaserStorage(["csl-teaser-last"]);
+    clearTeaserStorage([TEASER_LAST_KEY]);
     nextTeaserCount += 1;
     const name = profileNames[nextTeaserCount % profileNames.length];
     widget.showTeaser({ ...mock, profile: { ...mock.profile, name } });
